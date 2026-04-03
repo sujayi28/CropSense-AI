@@ -1,0 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+  --color-text-main: #273A21; /* Deep forest green/brown */
+  --color-leaf-green: #5CB646; /* Vibrant fresh green */
+  --color-leaf-dark: #3E852D;
+  --color-golden-yellow: #ECAE12; /* Bright sunflower yellow */
+  --color-sky-blue: #9CD5F4; /* Soft bright sky blue */
+  --color-bg-light: #F4F8F1; /* Very pale airy green/white */
+  --color-white: #FFFFFF;
+
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Lato', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-body);
+  background-color: var(--color-bg-light);
+  color: var(--color-text-main);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-leaf-dark); /* Changed from yellow to nice dark green for better visibility on light background */
+}
+
+/* Bright nature gradient overlay to give a summery feel */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  pointer-events: none;
+  background: radial-gradient(circle at top left, rgba(156, 213, 244, 0.3) 0%, transparent 40%),
+              radial-gradient(circle at bottom right, rgba(92, 182, 70, 0.15) 0%, transparent 50%);
+  z-index: 0;
+}
+
+/* Base App Layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  padding-top: 6rem;
+}
+
+/* Glassmorphism Cards - Lighter Theme */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(92, 182, 70, 0.3);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 32px rgba(39, 58, 33, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(39, 58, 33, 0.12);
+  border-color: rgba(92, 182, 70, 0.5);
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-leaf-green), var(--color-leaf-dark));
+  color: var(--color-white);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 15px rgba(92, 182, 70, 0.3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #6fd357, var(--color-leaf-green));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(92, 182, 70, 0.4);
+}
+
+.btn-secondary {
+  background: #FFF;
+  color: var(--color-leaf-dark);
+  border: 1px solid var(--color-leaf-green);
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(92, 182, 70, 0.1);
+}
+
+/* Form Elements */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--color-text-main);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.form-input, .form-select {
+  width: 100%;
+  background: var(--color-white);
+  border: 1px solid rgba(92, 182, 70, 0.4);
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  color: var(--color-text-main);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-input:focus, .form-select:focus {
+  outline: none;
+  border-color: var(--color-leaf-dark);
+  box-shadow: 0 0 0 3px rgba(92, 182, 70, 0.2);
+}
+
+/* Seasonal Banner */
+.seasonal-banner {
+  width: 100%;
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, rgba(236, 174, 18, 0.25) 0%, rgba(92, 182, 70, 0.25) 100%);
+  border: 1px solid rgba(92, 182, 70, 0.4);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.seasonal-info {
+  position: relative;
+  z-index: 2;
+}
+
+.season-title {
+  color: var(--color-leaf-dark);
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.season-desc {
+  font-size: 1rem;
+  opacity: 0.9;
+  color: var(--color-text-main);
+}
+
+/* Floating Animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(8deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.floating-icon {
+  animation: float 5s ease-in-out infinite;
+  font-size: 3.5rem;
+  filter: drop-shadow(0 8px 10px rgba(0,0,0,0.15));
+}
+.floating-icon:nth-child(2) { animation-delay: 1.5s; }
+.floating-icon:nth-child(3) { animation-delay: 3s; }
+
+/* Dashboard Grades & Charts */
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-family: var(--font-heading);
+  color: var(--color-leaf-dark);
+  margin-top: 0.5rem;
+}
+
+.chart-container {
+  height: 350px;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+/* Tables */
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 8px;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.custom-table th {
+  padding: 1rem;
+  background: rgba(92, 182, 70, 0.1);
+  color: var(--color-leaf-dark);
+  font-weight: 700;
+  border-bottom: 2px solid rgba(92, 182, 70, 0.2);
+}
+
+.custom-table td {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(92, 182, 70, 0.15);
+  transition: background 0.2s;
+  color: var(--color-text-main);
+}
+
+.custom-table tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* Helper text colors */
+.text-muted {
+  color: #667A5D;
+}
+.text-success {
+  color: #2F8A1B;
+}
+.text-warning {
+  color: #D38E00;
+}
+
+/* Animations */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Overrides */
+@media (max-width: 768px) {
+  .main-content {
+    padding: 1rem;
+    padding-top: 5rem;
+  }
+  .grid-cards {
+    grid-template-columns: 1fr;
+  }
+}
